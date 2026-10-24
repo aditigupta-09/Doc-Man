@@ -1,0 +1,7 @@
+torch
+torchvision
+Flask
+flask-cors
+opencv-python
+pandas
+numpy

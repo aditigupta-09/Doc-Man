@@ -1,0 +1,86 @@
+/* Reset and box-sizing */
+* {
+  box-sizing: border-box;
+}
+
+/* 
+  Zoom & Resolution adaptive layout:
+  - At 100% zoom (or below) on standard desktop screens (>= 1200px width and >= 750px height),
+    disable outer scrollbars and lock layout to fit the screen.
+  - At zoom levels > 100% (which shrinks virtual viewport dimensions below 1200px/750px),
+    automatically display standard scrollbars so the user can scroll to view all elements.
+*/
+
+@media (min-width: 1200px) and (min-height: 750px) {
+  body, html, #root {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden !important; /* No window scrollbars */
+  }
+
+  .dashboard-container,
+  .documents-container,
+  .search-container,
+  .users-container,
+  .profile-container {
+    margin-left: 260px !important;
+    width: calc(100vw - 260px) !important;
+    height: 100vh !important;
+    overflow-y: auto !important; /* Internal vertical scrolling only */
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+    flex: none !important;
+  }
+
+  div[style*="margin-left: 260px"],
+  div[style*="margin-left:260px"],
+  div[style*="marginLeft: 260px"],
+  div[style*="marginLeft:260px"] {
+    margin-left: 260px !important;
+    width: calc(100vw - 260px) !important;
+    height: 100vh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+    flex: none !important;
+  }
+}
+
+@media (max-width: 1199px) or (max-height: 749px) {
+  body, html, #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: auto;
+    overflow: auto !important; /* Enable scrollbars for high zoom levels */
+  }
+
+  .dashboard-container,
+  .documents-container,
+  .search-container,
+  .users-container,
+  .profile-container {
+    margin-left: 260px !important;
+    width: calc(100% - 260px) !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    flex: none !important;
+  }
+
+  div[style*="margin-left: 260px"],
+  div[style*="margin-left:260px"],
+  div[style*="marginLeft: 260px"],
+  div[style*="marginLeft:260px"] {
+    margin-left: 260px !important;
+    width: calc(100% - 260px) !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    flex: none !important;
+  }
+}
